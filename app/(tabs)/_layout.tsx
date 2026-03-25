@@ -1,5 +1,12 @@
-import { Feather, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  Entypo,
+  Feather,
+  Ionicons,
+  MaterialCommunityIcons,
+} from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+
+const isStorybookEnabled = process.env.EXPO_PUBLIC_ENABLE_STORYBOOK === "true";
 
 export default function TabLayout() {
   return (
@@ -66,6 +73,18 @@ export default function TabLayout() {
           ),
         }}
       />
+      {isStorybookEnabled && (
+        <Tabs.Screen
+          name="storybook"
+          options={{
+            title: "Storybook",
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <Entypo name="book" size={24} color="black" />
+            ),
+          }}
+        />
+      )}
     </Tabs>
   );
 }
